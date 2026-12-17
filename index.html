@@ -109,6 +109,20 @@ ul.rules li{margin:4px 0}
 .ans .right{color:var(--ok);font-weight:700}.ans .wrong{color:var(--bad);text-decoration:line-through}
 .why{color:var(--muted);font-size:.93rem;margin-top:4px}
 .confirm{margin-top:16px;background:#fff8e6;border:1px solid #f3d58a;border-radius:14px;padding:14px;text-align:center}
+.info{border-top:1px solid var(--line);margin-top:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--navy);border:0;padding:0;margin:0;min-width:0}
+.fld legend{padding:0;margin-bottom:6px}
+.fld input[type=text],.fld select{font:inherit;font-size:16px;font-weight:500;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;min-height:46px;width:100%}
+.fld input:focus,.fld select:focus{border-color:var(--navy);outline:none}
+.fld.bad input,.fld.bad select{border-color:var(--bad);background:#fff7f7}
+.fld.bad legend{color:var(--bad)}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radio{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 16px;font-weight:600;color:var(--ink);cursor:pointer;min-height:46px}
+.radio:has(input:checked){border-color:var(--navy);background:#f0f4ff}
+.radio input{width:18px;height:18px;accent-color:var(--navy)}
+.err{color:var(--bad);font-weight:700;text-align:center;margin:12px 0 0}
+.sent{color:var(--muted);font-size:.88rem;margin-top:6px}
 .hidden{display:none!important}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
 .toast.show{opacity:1}
@@ -144,7 +158,29 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 0 30px
       <div class="grid" id="secTiles"></div>
       <h2 data-t="rulesTitle"></h2>
       <ul class="rules" id="rules"></ul>
-      <div class="center" style="margin-top:18px"><button class="btn" id="startBtn" type="button" data-t="startBtn"></button></div>
+      <form id="infoForm" class="info" novalidate>
+        <h2 data-t="infoTitle" style="margin:18px 0 4px"></h2>
+        <p class="instr" data-t="infoNote" style="margin:0 0 12px"></p>
+        <div class="fields">
+          <label class="fld"><span data-t="fName"></span>
+            <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="fld"><span data-t="fSchool"></span>
+            <input id="fSchool" name="school" type="text" autocomplete="organization" maxlength="100" required></label>
+          <label class="fld"><span data-t="fGrade"></span>
+            <select id="fGrade" name="grade" required></select></label>
+          <fieldset class="fld" id="fsBefore">
+            <legend data-t="fBefore"></legend>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="before" id="fBeforeYes" value="Yes" required> <span data-t="yes"></span></label>
+              <label class="radio"><input type="radio" name="before" id="fBeforeNo" value="No"> <span data-t="no"></span></label>
+            </div>
+          </fieldset>
+          <label class="fld hidden" id="prevWrap"><span data-t="fPrev"></span>
+            <select id="fPrev" name="prev"></select></label>
+        </div>
+        <p class="err hidden" id="formErr" role="alert"></p>
+        <div class="center" style="margin-top:18px"><button class="btn" id="startBtn" type="submit" data-t="startBtn"></button></div>
+      </form>
       <div class="center hidden" id="lastBox" style="margin-top:12px;color:var(--muted)"></div>
       <p class="qual" data-t="qual"></p>
     </section>
@@ -183,7 +219,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 0 30px
   <!-- RESULT -->
   <main id="result" class="hidden">
     <section class="card center">
-      <h2 data-t="resultTitle" style="margin:0 0 4px"></h2>
+      <h2 id="resultHead" style="margin:0 0 4px"></h2>
       <div class="score-ring">
         <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
           <circle cx="85" cy="85" r="72" fill="none" stroke="#e2e8f2" stroke-width="14"/>
@@ -194,6 +230,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 0 30px
       <div><span class="level" id="levelBadge"></span></div>
       <p id="levelDesc" style="margin:12px auto 0;max-width:600px"></p>
       <p id="timeUsed" style="color:var(--muted);font-size:.92rem"></p>
+      <p class="sent hidden" id="sentNote"></p>
     </section>
     <section class="card">
       <h2 data-t="bySection" style="margin-top:0"></h2>
@@ -230,6 +267,24 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 0 30px
    ========================================================= */
 const TEST_MINUTES = 30;
 const CHANNEL_URL = "https://www.youtube.com/@GATMentor";
+/* Google Apps Script web app URL that saves each result in the Drive sheet.
+   Leave empty "" to turn saving off. */
+const SHEET_ENDPOINT = "";
+
+const GRADES = [
+  {v:"Grade 9",  ar:"الصف الثالث المتوسط (Grade 9)"},
+  {v:"Grade 10", ar:"الصف الأول الثانوي (Grade 10)"},
+  {v:"Grade 11", ar:"الصف الثاني الثانوي (Grade 11)"},
+  {v:"Grade 12", ar:"الصف الثالث الثانوي (Grade 12)"},
+  {v:"High school graduate", ar:"خريج ثانوي (High school graduate)"},
+  {v:"University student", ar:"طالب جامعي (University student)"},
+  {v:"Other", ar:"أخرى (Other)"}
+];
+const PREV_SCORES = [
+  {v:"90-100", ar:"90 – 100"}, {v:"80-89", ar:"80 – 89"}, {v:"70-79", ar:"70 – 79"},
+  {v:"60-69", ar:"60 – 69"}, {v:"50-59", ar:"50 – 59"}, {v:"Below 50", ar:"أقل من 50 (Below 50)"},
+  {v:"Don't remember", ar:"لا أتذكر (Don't remember)"}
+];
 
 const SECTIONS = [
   {id:"rc", icon:"📖", en:"Reading Comprehension", ar:"استيعاب المقروء",
@@ -312,8 +367,8 @@ const QUESTIONS = [
   {s:"ce", q:"Ahmed was [A:exhausted] after the long [B:journey], so he [C:immediately] went to bed and [D:worked] for ten hours.",
    c:["exhausted","journey","immediately","worked"], a:3,
    why:"ذهب إلى السرير وهو منهك، إذن نام لعشر ساعات: الخطأ worked وصوابها slept."},
-  {s:"ce", q:"The museum is very [A:popular] with tourists, [B:so] it is usually [C:empty] during the [D:holidays].",
-   c:["popular","so","empty","holidays"], a:2,
+  {s:"ce", q:"The museum is usually [A:empty] during the holidays [B:because] it is very [C:popular] with [D:tourists].",
+   c:["empty","because","popular","tourists"], a:0,
    why:"المتحف مشهور عند السياح، إذن يكون مزدحمًا لا فارغًا: الخطأ empty وصوابها crowded."},
   {s:"ce", q:"The scientist's [A:careful] experiments [B:proved] that the old theory was [C:correct], so it was finally [D:rejected].",
    c:["careful","proved","correct","rejected"], a:2,
@@ -356,6 +411,12 @@ const T = {
     pillQ:"25 سؤالًا", pillT:"30 دقيقة", pillF:"مجاني ونتيجة فورية",
     sectionsTitle:"أقسام الاختبار", rulesTitle:"قبل أن تبدأ",
     rules:["5 أقسام، في كل قسم 5 أسئلة متدرجة من السهل إلى الصعب.","لكل سؤال إجابة صحيحة واحدة، ولا توجد درجات سالبة، فأجب عن كل الأسئلة.","تستطيع التنقل بين الأسئلة وتغيير إجابتك قبل التسليم.","عند انتهاء الوقت يُسلَّم الاختبار تلقائيًا.","في النهاية تعرف مستواك ودرجتك في كل قسم، ومراجعة لكل سؤال مع الشرح."],
+    infoTitle:"بيانات الطالب", infoNote:"كل الحقول إجبارية قبل بدء الاختبار.",
+    fName:"الاسم (Name)", fSchool:"المدرسة (School)", fGrade:"الصف (Grade)", pickGrade:"اختر الصف",
+    fBefore:"هل سبق لك أن دخلت اختبار القدرات العامة (GAT)؟", yes:"نعم", no:"لا",
+    fPrev:"كم كانت درجتك في القسم اللفظي؟", pickPrev:"اختر درجتك",
+    formErr:"أكمل البيانات المطلوبة باللون الأحمر.",
+    resultHead:n=>`نتيجتك يا ${n}`, sentOk:"تم إرسال نتيجتك إلى المدرب ✓", sentFail:"لم نستطع إرسال النتيجة الآن، تأكد من الإنترنت.",
     startBtn:"ابدأ الاختبار", finishNow:"أنهِ الاختبار الآن", keepGoing:"أكمل الإجابة", prev:"السابق", next:"التالي", finish:"إنهاء الاختبار",
     qOf:(i,n)=>`السؤال ${i} من ${n}`,
     confirmFinish:(n)=>`لم تُجب عن ${n} سؤال. هل تريد إنهاء الاختبار؟`,
@@ -377,6 +438,12 @@ const T = {
     pillQ:"25 questions", pillT:"30 minutes", pillF:"Free, instant result",
     sectionsTitle:"Test sections", rulesTitle:"Before you start",
     rules:["5 sections, 5 questions each, from easy to hard.","Each question has one correct answer. There is no negative marking, so answer every question.","You can move between questions and change your answers before you finish.","When the time is up, the test is submitted automatically.","At the end you get your level, your score in each section, and a review of every question with explanations."],
+    infoTitle:"Student details", infoNote:"All fields are required before you start.",
+    fName:"Name", fSchool:"School", fGrade:"Grade", pickGrade:"Choose your grade",
+    fBefore:"Have you taken the GAT (Qudurat) test before?", yes:"Yes", no:"No",
+    fPrev:"What was your score in the verbal section?", pickPrev:"Choose your score",
+    formErr:"Please complete the required fields in red.",
+    resultHead:n=>`Your result, ${n}`, sentOk:"Your result was sent to your trainer ✓", sentFail:"We could not send your result now. Check your internet.",
     startBtn:"Start the test", finishNow:"Finish now", keepGoing:"Keep answering", prev:"Previous", next:"Next", finish:"Finish test",
     qOf:(i,n)=>`Question ${i} of ${n}`,
     confirmFinish:(n)=>`You have ${n} unanswered question(s). Finish the test?`,
@@ -415,6 +482,7 @@ function applyLang(){
   document.body.classList.toggle("en", lang==="en");
   $("langBtn").textContent = lang==="ar"?"English":"العربية";
   document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v;});
+  fillSelects();
   $("rules").innerHTML = t("rules").map(r=>`<li>${esc(r)}</li>`).join("");
   $("secTiles").innerHTML = SECTIONS.map(s=>`<div class="sec-tile"><div class="ic">${s.icon}</div><b>${lang==="ar"?s.ar:s.en}</b><small>${lang==="ar"?s.en:"5 questions"}</small></div>`).join("");
   const last = store.get("gatPlacementLast");
@@ -427,15 +495,59 @@ $("langBtn").onclick=()=>{lang = lang==="ar"?"en":"ar"; store.set("gatPlacementL
 /* ========================= TEST FLOW ========================= */
 function show(id){["start","test","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); window.scrollTo({top:0,behavior:"smooth"});}
 
+/* shuffle answer positions for every new attempt (contextual-error items keep their sentence order A-D) */
+function shuffled(n){const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
 function startTest(){
-  state.cur=0; state.answers=Array(QUESTIONS.length).fill(null);
+  state.cur=0; state.answers=Array(QUESTIONS.length).fill(null); state.sent=false;
+  state.order = QUESTIONS.map(Q=>Q.s==="ce" ? [...Q.c.keys()] : shuffled(Q.c.length));
   state.secondsLeft=TEST_MINUTES*60; state.startedAt=Date.now();
   $("reviewCard").classList.add("hidden");
   show("test"); renderQ(); tick();
   clearInterval(state.timerId); state.timerId=setInterval(tick,1000);
 }
-$("startBtn").onclick=startTest;
-$("retryBtn").onclick=startTest;
+/* ---------- student form ---------- */
+const student = store.get("gatPlacementStudent") || {};
+function fillSelects(){
+  const g=$("fGrade").value||student.grade||"", pv=$("fPrev").value||student.prev||"";
+  $("fGrade").innerHTML = `<option value="">${esc(t("pickGrade"))}</option>` + GRADES.map(x=>`<option value="${esc(x.v)}">${esc(lang==="ar"?x.ar:x.v)}</option>`).join("");
+  $("fPrev").innerHTML = `<option value="">${esc(t("pickPrev"))}</option>` + PREV_SCORES.map(x=>`<option value="${esc(x.v)}">${esc(lang==="ar"?x.ar:x.v)}</option>`).join("");
+  $("fGrade").value=g; $("fPrev").value=pv;
+}
+function syncPrev(){ $("prevWrap").classList.toggle("hidden", !$("fBeforeYes").checked); }
+$("fBeforeYes").onchange=$("fBeforeNo").onchange=()=>{syncPrev(); $("fsBefore").classList.remove("bad");};
+["fName","fSchool","fGrade","fPrev"].forEach(id=>$(id).addEventListener("input",()=>$(id).closest(".fld").classList.remove("bad")));
+function readForm(){
+  const d={name:$("fName").value.trim(), school:$("fSchool").value.trim(), grade:$("fGrade").value,
+    before:$("fBeforeYes").checked?"Yes":($("fBeforeNo").checked?"No":""), prev:$("fPrev").value};
+  const bad=[];
+  if(d.name.length<2) bad.push("fName");
+  if(d.school.length<2) bad.push("fSchool");
+  if(!d.grade) bad.push("fGrade");
+  if(!d.before) bad.push("fsBefore");
+  if(d.before==="Yes" && !d.prev) bad.push("fPrev");
+  if(d.before!=="Yes") d.prev="";
+  return {d,bad};
+}
+$("infoForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const {d,bad}=readForm();
+  document.querySelectorAll(".fld.bad").forEach(x=>x.classList.remove("bad"));
+  if(bad.length){
+    bad.forEach(id=>(id==="fsBefore"?$(id):$(id).closest(".fld")).classList.add("bad"));
+    $("formErr").textContent=t("formErr"); $("formErr").classList.remove("hidden");
+    const first=bad[0]==="fsBefore"?$("fBeforeYes"):$(bad[0]); first.focus(); return;
+  }
+  $("formErr").classList.add("hidden");
+  Object.assign(student,d); store.set("gatPlacementStudent",student);
+  startTest();
+});
+(function prefill(){
+  if(student.name) $("fName").value=student.name;
+  if(student.school) $("fSchool").value=student.school;
+  if(student.before==="Yes") $("fBeforeYes").checked=true; else if(student.before==="No") $("fBeforeNo").checked=true;
+  syncPrev();
+})();
+$("retryBtn").onclick=()=>{ show("start"); };
 
 function tick(){
   const left = TEST_MINUTES*60 - Math.floor((Date.now()-state.startedAt)/1000);
@@ -455,15 +567,16 @@ function renderQ(){
   $("instr").innerHTML = `${esc(lang==="ar"?S.instrAr:S.instrEn)}${lang==="ar"?` <span class="en-text" style="display:block;font-size:.9rem">${esc(S.instrEn)}</span>`:""}`;
   $("passageBox").innerHTML = Q.passage ? `<div class="passage" tabindex="0" aria-label="Reading passage"><h3>${esc(PASSAGE.title)}</h3>${PASSAGE.paras.map((p,k)=>`<p><b>(${k+1})</b> ${esc(p)}</p>`).join("")}</div>` : "";
   $("qText").innerHTML = `<span style="color:var(--muted)">${i+1}.</span> ${fmtQ(Q.q)}`;
-  $("choices").innerHTML = Q.c.map((c,k)=>`<button type="button" class="choice" role="radio" aria-checked="${state.answers[i]===k}" data-k="${k}"><span class="key">${"ABCD"[k]}</span><span class="choice-text">${esc(c)}</span></button>`).join("");
-  $("choices").querySelectorAll(".choice").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+  const ord=state.order[i];
+  $("choices").innerHTML = ord.map((k,pos)=>`<button type="button" class="choice" role="radio" aria-checked="${state.answers[i]===k}" data-p="${pos}"><span class="key">${"ABCD"[pos]}</span><span class="choice-text">${esc(Q.c[k])}</span></button>`).join("");
+  $("choices").querySelectorAll(".choice").forEach(b=>b.onclick=()=>choose(+b.dataset.p));
   $("prevBtn").disabled = i===0;
   $("nextBtn").textContent = i===n-1 ? t("finish") : t("next");
   $("dots").innerHTML = QUESTIONS.map((_,k)=>`<button type="button" class="dot ${state.answers[k]!==null?"done":""} ${k===i?"cur":""}" data-k="${k}" aria-label="${k+1}">${k+1}</button>`).join("");
   $("dots").querySelectorAll(".dot").forEach(d=>d.onclick=()=>{state.cur=+d.dataset.k; renderQ();});
 }
-function choose(k){
-  const at=state.cur; state.answers[at]=k; renderQ();
+function choose(pos){
+  const at=state.cur, k=state.order[at][pos]; if(k===undefined) return; state.answers[at]=k; renderQ();
   if(at<QUESTIONS.length-1) setTimeout(()=>{if(state.cur!==at||$("test").classList.contains("hidden")) return; state.cur++; renderQ(); $("qCard").scrollIntoView({block:"start",behavior:"smooth"});},280);
 }
 $("prevBtn").onclick=()=>{if(state.cur>0){state.cur--; renderQ();}};
@@ -495,11 +608,27 @@ function finish(){
   clearInterval(state.timerId); state.finishedAt=Date.now();
   const {score}=compute();
   store.set("gatPlacementLast",{score,date:new Date().toISOString()});
-  show("result"); renderResult();
+  show("result"); renderResult(); sendResult();
   if(score>=13) confetti();
+}
+function sendResult(){
+  if(state.sent || !SHEET_ENDPOINT) return; state.sent=true;
+  const {score,per}=compute(), L=levelFor(score);
+  const used=Math.round((state.finishedAt-state.startedAt)/1000);
+  const payload={name:student.name, school:student.school, grade:student.grade, tookBefore:student.before, prevVerbal:student.prev||"-",
+    score, percent:Math.round(score/QUESTIONS.length*100), level:L.en,
+    rc:per.rc.ok, sc:per.sc.ok, va:per.va.ok, ce:per.ce.ok, vc:per.vc.ok,
+    minutes:Math.round(used/6)/10, lang,
+    answers:QUESTIONS.map((Q,i)=>{const a=state.answers[i]; return a===null?"— no answer":(a===Q.a?"✓ ":"✗ ")+Q.c[a];})};
+  const note=$("sentNote");
+  fetch(SHEET_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(()=>{note.dataset.k="sentOk"; note.textContent=t("sentOk"); note.classList.remove("hidden");})
+    .catch(()=>{note.dataset.k="sentFail"; note.textContent=t("sentFail"); note.classList.remove("hidden"); state.sent=false;});
 }
 function renderResult(){
   const {score,per}=compute(), L=levelFor(score), n=QUESTIONS.length;
+  $("resultHead").textContent = t("resultHead")(student.name||"");
+  if($("sentNote").dataset.k) $("sentNote").textContent=t($("sentNote").dataset.k);
   $("scoreNum").textContent=score; $("scoreOf").textContent=`/ ${n}`;
   requestAnimationFrame(()=>{$("ring").style.strokeDashoffset = 452.4*(1-score/n);});
   $("ring").setAttribute("stroke", L.cls==="l1"?"#e07b2b":L.cls==="l2"?"#2f6fd6":"#4cb82e");
@@ -520,13 +649,14 @@ function renderResult(){
   $("ytLink").href = CHANNEL_URL;
   if(!$("reviewCard").classList.contains("hidden")) renderReview();
 }
+function L(i,k){return "ABCD"[state.order[i].indexOf(k)];}
 function renderReview(){
   $("reviewList").innerHTML = QUESTIONS.map((Q,i)=>{
     const a=state.answers[i], ok=a===Q.a, S=secOf(Q.s);
     return `<div class="review-item ${ok?"ok":"bad"}">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><small style="color:var(--muted)">${S.icon} ${lang==="ar"?S.ar:S.en}</small><span class="tag ${ok?"ok":"bad"}">${ok?t("correct"):(a===null?t("noAns"):t("wrong"))}</span></div>
       <div class="q-text">${i+1}. ${fmtQ(Q.q)}</div>
-      <div class="ans">${(!ok&&a!==null)?`<span class="wrong">${"ABCD"[a]}) ${esc(Q.c[a])}</span> &nbsp; `:""}<span class="right">✓ ${"ABCD"[Q.a]}) ${esc(Q.c[Q.a])}</span></div>
+      <div class="ans">${(!ok&&a!==null)?`<span class="wrong">${L(i,a)}) ${esc(Q.c[a])}</span> &nbsp; `:""}<span class="right">✓ ${L(i,Q.a)}) ${esc(Q.c[Q.a])}</span></div>
       <div class="why">💡 ${esc(Q.why)}</div></div>`;
   }).join("");
 }
