@@ -267,9 +267,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 0 30px
    ========================================================= */
 const TEST_MINUTES = 30;
 const CHANNEL_URL = "https://www.youtube.com/@GATMentor";
-/* Google Apps Script web app URL that saves each result in the Drive sheet.
-   Leave empty "" to turn saving off. */
-const SHEET_ENDPOINT = "";
+/* Google Form that saves each result (one hidden field) into the
+   "GAT Placement Test - Student Results" sheet in Drive. Leave "" to turn saving off. */
+const SHEET_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSfi3pqsRVVMXXnfl9knrs-dC2N_3-m5jV6hNb1x1fKvlg1zyg/formResponse";
+const SHEET_FIELD = "entry.1605443551";
 
 const GRADES = [
   {v:"Grade 9",  ar:"الصف الثالث المتوسط (Grade 9)"},
@@ -615,13 +616,15 @@ function sendResult(){
   if(state.sent || !SHEET_ENDPOINT) return; state.sent=true;
   const {score,per}=compute(), L=levelFor(score);
   const used=Math.round((state.finishedAt-state.startedAt)/1000);
-  const payload={name:student.name, school:student.school, grade:student.grade, tookBefore:student.before, prevVerbal:student.prev||"-",
-    score, percent:Math.round(score/QUESTIONS.length*100), level:L.en,
-    rc:per.rc.ok, sc:per.sc.ok, va:per.va.ok, ce:per.ce.ok, vc:per.vc.ok,
-    minutes:Math.round(used/6)/10, lang,
-    answers:QUESTIONS.map((Q,i)=>{const a=state.answers[i]; return a===null?"— no answer":(a===Q.a?"✓ ":"✗ ")+Q.c[a];})};
+  const clean=v=>String(v==null?"":v).replace(/[\t\r\n]+/g," ").replace(/^[=+\-@]+/,"").trim().slice(0,200)||"-";
+  const fields=[student.name, student.school, student.grade, student.before, student.prev||"-",
+    score, Math.round(score/QUESTIONS.length*100), L.en,
+    per.rc.ok, per.sc.ok, per.va.ok, per.ce.ok, per.vc.ok,
+    Math.round(used/6)/10, lang,
+    ...QUESTIONS.map((Q,i)=>{const a=state.answers[i]; return a===null?"— no answer":(a===Q.a?"✓ ":"✗ ")+Q.c[a];})];
+  const body=new URLSearchParams(); body.append(SHEET_FIELD, fields.map(clean).join("\t"));
   const note=$("sentNote");
-  fetch(SHEET_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+  fetch(SHEET_ENDPOINT,{method:"POST",mode:"no-cors",body})
     .then(()=>{note.dataset.k="sentOk"; note.textContent=t("sentOk"); note.classList.remove("hidden");})
     .catch(()=>{note.dataset.k="sentFail"; note.textContent=t("sentFail"); note.classList.remove("hidden"); state.sent=false;});
 }
