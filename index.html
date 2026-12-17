@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GAT Placement Test | اختبار تحديد المستوى - GAT Mentor</title>
+<meta name="claude:search" content="An online placement test for the English verbal section of the GAT aptitude exam, with 25 multiple-choice questions in five sections and a 30-minute timer. Students get a score, a level, a score per section and an answer review with explanations. Arabic and English interface with the GAT Mentor logo.">
 <meta name="description" content="اختبار تحديد مستوى مجاني للقسم اللفظي في اختبار القدرات العامة باللغة الإنجليزية (GAT) من GAT Mentor.">
 <link rel="icon" href="icon.png">
 <meta property="og:title" content="GAT Placement Test | GAT Mentor">
@@ -107,6 +108,7 @@ ul.rules li{margin:4px 0}
 .ans{font-family:"Lexend",sans-serif;direction:ltr;text-align:left;font-size:.95rem}
 .ans .right{color:var(--ok);font-weight:700}.ans .wrong{color:var(--bad);text-decoration:line-through}
 .why{color:var(--muted);font-size:.93rem;margin-top:4px}
+.confirm{margin-top:16px;background:#fff8e6;border:1px solid #f3d58a;border-radius:14px;padding:14px;text-align:center}
 .hidden{display:none!important}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
 .toast.show{opacity:1}
@@ -166,6 +168,13 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 0 30px
       <div class="nav">
         <button class="btn ghost" id="prevBtn" type="button" data-t="prev"></button>
         <button class="btn" id="nextBtn" type="button" data-t="next"></button>
+      </div>
+      <div class="confirm hidden" id="confirmBox" role="alertdialog" aria-live="assertive">
+        <p id="confirmMsg" style="margin:0 0 10px;font-weight:700"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <button class="btn navy" id="confirmYes" type="button" data-t="finishNow"></button>
+          <button class="btn ghost" id="confirmNo" type="button" data-t="keepGoing"></button>
+        </div>
       </div>
       <div class="dots" id="dots" aria-label="Questions"></div>
     </section>
@@ -347,7 +356,7 @@ const T = {
     pillQ:"25 سؤالًا", pillT:"30 دقيقة", pillF:"مجاني ونتيجة فورية",
     sectionsTitle:"أقسام الاختبار", rulesTitle:"قبل أن تبدأ",
     rules:["5 أقسام، في كل قسم 5 أسئلة متدرجة من السهل إلى الصعب.","لكل سؤال إجابة صحيحة واحدة، ولا توجد درجات سالبة، فأجب عن كل الأسئلة.","تستطيع التنقل بين الأسئلة وتغيير إجابتك قبل التسليم.","عند انتهاء الوقت يُسلَّم الاختبار تلقائيًا.","في النهاية تعرف مستواك ودرجتك في كل قسم، ومراجعة لكل سؤال مع الشرح."],
-    startBtn:"ابدأ الاختبار", prev:"السابق", next:"التالي", finish:"إنهاء الاختبار",
+    startBtn:"ابدأ الاختبار", finishNow:"أنهِ الاختبار الآن", keepGoing:"أكمل الإجابة", prev:"السابق", next:"التالي", finish:"إنهاء الاختبار",
     qOf:(i,n)=>`السؤال ${i} من ${n}`,
     confirmFinish:(n)=>`لم تُجب عن ${n} سؤال. هل تريد إنهاء الاختبار؟`,
     resultTitle:"نتيجتك", bySection:"درجتك في كل قسم", recoTitle:"خطتك المقترحة",
@@ -368,7 +377,7 @@ const T = {
     pillQ:"25 questions", pillT:"30 minutes", pillF:"Free, instant result",
     sectionsTitle:"Test sections", rulesTitle:"Before you start",
     rules:["5 sections, 5 questions each, from easy to hard.","Each question has one correct answer. There is no negative marking, so answer every question.","You can move between questions and change your answers before you finish.","When the time is up, the test is submitted automatically.","At the end you get your level, your score in each section, and a review of every question with explanations."],
-    startBtn:"Start the test", prev:"Previous", next:"Next", finish:"Finish test",
+    startBtn:"Start the test", finishNow:"Finish now", keepGoing:"Keep answering", prev:"Previous", next:"Next", finish:"Finish test",
     qOf:(i,n)=>`Question ${i} of ${n}`,
     confirmFinish:(n)=>`You have ${n} unanswered question(s). Finish the test?`,
     resultTitle:"Your result", bySection:"Your score by section", recoTitle:"Your suggested plan",
@@ -438,6 +447,7 @@ function tick(){
 }
 
 function renderQ(){
+  $("confirmBox").classList.add("hidden");
   const i=state.cur, Q=QUESTIONS[i], S=secOf(Q.s), n=QUESTIONS.length;
   $("counter").textContent = t("qOf")(i+1,n);
   $("progFill").style.width = `${(state.answers.filter(a=>a!==null).length/n)*100}%`;
@@ -453,16 +463,19 @@ function renderQ(){
   $("dots").querySelectorAll(".dot").forEach(d=>d.onclick=()=>{state.cur=+d.dataset.k; renderQ();});
 }
 function choose(k){
-  state.answers[state.cur]=k; renderQ();
-  if(state.cur<QUESTIONS.length-1) setTimeout(()=>{state.cur++; renderQ(); $("qCard").scrollIntoView({block:"start",behavior:"smooth"});},280);
+  const at=state.cur; state.answers[at]=k; renderQ();
+  if(at<QUESTIONS.length-1) setTimeout(()=>{if(state.cur!==at||$("test").classList.contains("hidden")) return; state.cur++; renderQ(); $("qCard").scrollIntoView({block:"start",behavior:"smooth"});},280);
 }
 $("prevBtn").onclick=()=>{if(state.cur>0){state.cur--; renderQ();}};
 $("nextBtn").onclick=()=>{
   if(state.cur<QUESTIONS.length-1){state.cur++; renderQ(); return;}
   const missing=state.answers.filter(a=>a===null).length;
-  if(missing && !confirm(t("confirmFinish")(missing))){ state.cur=state.answers.findIndex(a=>a===null); renderQ(); return; }
-  finish();
+  if(!missing){ finish(); return; }
+  $("confirmMsg").textContent=t("confirmFinish")(missing);
+  $("confirmBox").classList.remove("hidden"); $("confirmYes").focus();
 };
+$("confirmYes").onclick=()=>{ $("confirmBox").classList.add("hidden"); finish(); };
+$("confirmNo").onclick=()=>{ $("confirmBox").classList.add("hidden"); state.cur=state.answers.findIndex(a=>a===null); renderQ(); };
 document.addEventListener("keydown",e=>{
   if($("test").classList.contains("hidden")) return;
   const k=e.key.toUpperCase();
