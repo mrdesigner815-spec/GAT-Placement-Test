@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAT Placement Test | اختبار تحديد المستوى - GAT Mentor</title>
+<meta name="description" content="اختبار تحديد مستوى مجاني للقسم اللفظي في اختبار القدرات العامة باللغة الإنجليزية (GAT) من GAT Mentor.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="GAT Placement Test | GAT Mentor">
+<meta property="og:description" content="Free placement test for the GAT English verbal section. اختبار تحديد مستوى للقسم اللفظي.">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1b2f6e; --navy-2:#13234f; --green:#4cb82e; --green-2:#3a9a20;
+  --bg:#f4f7fb; --card:#ffffff; --ink:#18223a; --muted:#5d6883; --line:#e2e8f2;
+  --ok:#1f9d55; --ok-bg:#e8f7ee; --bad:#d64545; --bad-bg:#fdeeee; --warn:#e8a21a;
+  --radius:18px; --shadow:0 10px 30px rgba(27,47,110,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Cairo","Lexend",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+body.en{font-family:"Lexend","Cairo",system-ui,sans-serif}
+.en-text,.q-text,.choice-text,.passage{font-family:"Lexend","Cairo",system-ui,sans-serif;direction:ltr;text-align:left}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:10px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+header.top img{height:54px;width:auto}
+.lang{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 16px;font-weight:700}
+.lang:hover{background:var(--navy);color:#fff}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:14px 0}
+.hero{text-align:center;padding:30px 22px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#1d4f3a 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -60px -80px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(76,184,46,.45),transparent 70%)}
+.hero .logo-box{background:#fff;display:inline-block;border-radius:16px;padding:10px 18px;margin-bottom:14px}
+.hero .logo-box img{height:90px;width:auto;display:block}
+.hero h1{margin:4px 0;font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.3}
+.hero .sub{opacity:.9;margin:6px 0 0;font-size:1.05rem}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:.9rem;margin:12px 4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.sec-tile{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fbfcfe;text-align:center}
+.sec-tile .ic{font-size:1.6rem}
+.sec-tile b{display:block;font-size:.95rem}
+.sec-tile small{color:var(--muted);font-family:"Lexend",sans-serif}
+ul.rules{padding-inline-start:20px;margin:8px 0}
+ul.rules li{margin:4px 0}
+.btn{border:0;border-radius:14px;padding:14px 28px;font-weight:800;font-size:1.08rem;background:var(--green);color:#fff;box-shadow:0 6px 0 var(--green-2);transition:transform .08s,box-shadow .08s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 6px 0 var(--green-2)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
+.btn.navy{background:var(--navy);box-shadow:0 6px 0 var(--navy-2)}
+.center{text-align:center}
+.qual{color:var(--muted);font-size:.9rem;text-align:center;margin-top:18px}
+/* test screen */
+.bar-top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
+.timer{background:#fff;border:2px solid var(--navy);border-radius:999px;padding:3px 14px;font-family:"Lexend",sans-serif;font-variant-numeric:tabular-nums}
+.timer.low{border-color:var(--bad);color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#7fd75f);transition:width .35s}
+.sec-label{display:inline-flex;align-items:center;gap:8px;background:#eef3ff;color:var(--navy);font-weight:800;border-radius:999px;padding:4px 14px;font-size:.95rem}
+.instr{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.passage{background:#f8fafc;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:1rem;max-height:260px;overflow:auto}
+.passage h3{margin:0 0 6px;color:var(--navy);font-size:1.05rem}
+.passage p{margin:0 0 8px}
+.q-text{font-size:1.18rem;font-weight:600;margin:14px 0 10px}
+.q-text u{text-decoration:none;border-bottom:3px solid var(--navy);padding:0 2px}
+.q-text sub{font-size:.7rem;color:var(--green-2);font-weight:800;vertical-align:sub;margin-left:1px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;direction:ltr;text-align:left;transition:border-color .15s,background .15s,transform .1s}
+.choice:hover{border-color:#9fb3e3;transform:translateY(-1px)}
+.choice .key{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#eef3ff;color:var(--navy);font-weight:800;font-family:"Lexend",sans-serif}
+.choice[aria-checked="true"]{border-color:var(--navy);background:#f0f4ff}
+.choice[aria-checked="true"] .key{background:var(--navy);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.dot{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:.8rem;font-family:"Lexend",sans-serif;color:var(--muted)}
+.dot.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dot.cur{outline:3px solid var(--green);outline-offset:1px}
+/* result */
+.score-ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:"Lexend",sans-serif;font-weight:700;font-size:2.1rem;color:var(--navy)}
+.score-ring .num small{display:block;font-size:.85rem;color:var(--muted);font-weight:500;text-align:center;line-height:1}
+.level{display:inline-block;font-weight:800;font-size:1.3rem;border-radius:999px;padding:6px 22px;color:#fff}
+.level.l1{background:#e07b2b}.level.l2{background:#2f6fd6}.level.l3{background:var(--green)}
+.sec-row{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr auto;align-items:center;gap:10px;margin:10px 0}
+.sec-row .track{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.sec-row .fill{height:100%;border-radius:999px;transition:width .8s}
+.sec-row .val{font-family:"Lexend",sans-serif;font-weight:600;min-width:42px;text-align:center}
+.reco{background:#f3fbef;border:1px solid #cfeec2;border-radius:14px;padding:14px 16px}
+.reco h3{margin:0 0 6px;color:var(--green-2)}
+.reco ul{margin:6px 0;padding-inline-start:20px}
+.yt{display:inline-flex;align-items:center;gap:8px;background:#ff0033;color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 18px;margin-top:8px}
+.yt:hover{filter:brightness(1.08)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.review-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.review-item.ok{border-inline-start:5px solid var(--ok)}
+.review-item.bad{border-inline-start:5px solid var(--bad)}
+.review-item .q-text{font-size:1rem;margin:4px 0}
+.tag{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.ans{font-family:"Lexend",sans-serif;direction:ltr;text-align:left;font-size:.95rem}
+.ans .right{color:var(--ok);font-weight:700}.ans .wrong{color:var(--bad);text-decoration:line-through}
+.why{color:var(--muted);font-size:.93rem;margin-top:4px}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 0 30px}
+@media (max-width:560px){
+  .card{padding:18px}
+  .sec-row{grid-template-columns:1fr auto}
+  .sec-row .track{grid-column:1/-1;grid-row:2}
+  header.top img{height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="top">
+    <img src="logo.png" alt="GAT Mentor">
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">English</button>
+  </header>
+
+  <!-- START -->
+  <main id="start">
+    <section class="card hero">
+      <div class="logo-box"><img src="logo.png" alt="GAT Mentor logo"></div>
+      <h1 data-t="title"></h1>
+      <p class="sub" data-t="subtitle"></p>
+      <span class="pill" data-t="pillQ"></span><span class="pill" data-t="pillT"></span><span class="pill" data-t="pillF"></span>
+    </section>
+    <section class="card">
+      <h2 data-t="sectionsTitle" style="margin-top:0"></h2>
+      <div class="grid" id="secTiles"></div>
+      <h2 data-t="rulesTitle"></h2>
+      <ul class="rules" id="rules"></ul>
+      <div class="center" style="margin-top:18px"><button class="btn" id="startBtn" type="button" data-t="startBtn"></button></div>
+      <div class="center hidden" id="lastBox" style="margin-top:12px;color:var(--muted)"></div>
+      <p class="qual" data-t="qual"></p>
+    </section>
+  </main>
+
+  <!-- TEST -->
+  <main id="test" class="hidden" aria-live="polite">
+    <div class="bar-top">
+      <div class="meta">
+        <span id="counter"></span>
+        <span class="timer" id="timer" role="timer" aria-label="time left">30:00</span>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="progFill"></span></div>
+    </div>
+    <section class="card" id="qCard">
+      <span class="sec-label" id="secLabel"></span>
+      <p class="instr" id="instr"></p>
+      <div id="passageBox"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="choices" id="choices" role="radiogroup"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn" type="button" data-t="prev"></button>
+        <button class="btn" id="nextBtn" type="button" data-t="next"></button>
+      </div>
+      <div class="dots" id="dots" aria-label="Questions"></div>
+    </section>
+  </main>
+
+  <!-- RESULT -->
+  <main id="result" class="hidden">
+    <section class="card center">
+      <h2 data-t="resultTitle" style="margin:0 0 4px"></h2>
+      <div class="score-ring">
+        <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
+          <circle cx="85" cy="85" r="72" fill="none" stroke="#e2e8f2" stroke-width="14"/>
+          <circle id="ring" cx="85" cy="85" r="72" fill="none" stroke="#4cb82e" stroke-width="14" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" style="transition:stroke-dashoffset 1.2s ease"/>
+        </svg>
+        <div class="num"><div><span id="scoreNum">0</span><small id="scoreOf">/ 25</small></div></div>
+      </div>
+      <div><span class="level" id="levelBadge"></span></div>
+      <p id="levelDesc" style="margin:12px auto 0;max-width:600px"></p>
+      <p id="timeUsed" style="color:var(--muted);font-size:.92rem"></p>
+    </section>
+    <section class="card">
+      <h2 data-t="bySection" style="margin-top:0"></h2>
+      <div id="secBars"></div>
+    </section>
+    <section class="card">
+      <div class="reco">
+        <h3 data-t="recoTitle"></h3>
+        <div id="recoBody"></div>
+        <a class="yt" id="ytLink" href="https://www.youtube.com/@GATMentor" target="_blank" rel="noopener">▶ <span data-t="ytBtn"></span></a>
+      </div>
+      <div class="actions">
+        <button class="btn navy" id="reviewBtn" type="button" data-t="reviewBtn"></button>
+        <button class="btn ghost" id="shareBtn" type="button" data-t="shareBtn"></button>
+        <button class="btn ghost" id="retryBtn" type="button" data-t="retryBtn"></button>
+      </div>
+    </section>
+    <section class="card hidden" id="reviewCard">
+      <h2 data-t="reviewTitle" style="margin-top:0"></h2>
+      <div id="reviewList"></div>
+    </section>
+    <p class="qual" data-t="qual"></p>
+  </main>
+
+  <footer><span data-t="footer"></span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   CONTENT — edit questions here.
+   answer = index of the correct choice (0 = A, 1 = B, ...)
+   For error questions, write the sentence with [A:word] marks.
+   ========================================================= */
+const TEST_MINUTES = 30;
+const CHANNEL_URL = "https://www.youtube.com/@GATMentor";
+
+const SECTIONS = [
+  {id:"rc", icon:"📖", en:"Reading Comprehension", ar:"استيعاب المقروء",
+   instrEn:"Read the passage, then answer the question.", instrAr:"اقرأ النص ثم أجب عن السؤال."},
+  {id:"sc", icon:"✍️", en:"Sentence Completion", ar:"إكمال الجمل",
+   instrEn:"Choose the word or phrase that best completes the sentence.", instrAr:"اختر الكلمة أو العبارة الأنسب لإكمال الجملة."},
+  {id:"va", icon:"🔗", en:"Verbal Analogy", ar:"التناظر اللفظي",
+   instrEn:"Choose the pair that has the same relationship as the first pair.", instrAr:"اختر ما يكمل العلاقة بنفس علاقة الزوج الأول."},
+  {id:"ce", icon:"🔍", en:"Contextual Error", ar:"الخطأ السياقي",
+   instrEn:"Choose the underlined word that does NOT fit the meaning of the sentence.", instrAr:"اختر الكلمة المسطَّر تحتها التي لا تناسب معنى الجملة."},
+  {id:"vc", icon:"💡", en:"Vocabulary in Context", ar:"معاني الكلمات من السياق",
+   instrEn:"Choose the meaning of the word in bold as it is used in the sentence.", instrAr:"اختر معنى الكلمة المظللة كما وردت في الجملة."}
+];
+
+const PASSAGE = {
+  title:"The Date Palm",
+  paras:[
+    "For centuries, the date palm has been more than a tree in the Arabian Peninsula; it has been a source of food, shelter, and income. Early communities used its trunks to build roofs, wove its leaves into baskets and mats, and depended on its sweet fruit during long desert journeys. Because dates can be dried and stored for months without spoiling, they became an ideal food for travelers.",
+    "Today, Saudi Arabia is one of the world's largest producers of dates. Farmers, however, face new challenges. Water is scarce, and traditional irrigation methods waste a large amount of it. As a result, many farms have adopted drip irrigation, a system that delivers water directly to the roots of each tree. This method not only saves water but also improves the quality of the fruit.",
+    "Scientists are also studying the red palm weevil, an insect that can destroy a tree from the inside before any damage is visible. Early detection, they argue, is the key to protecting this valuable heritage."
+  ]
+};
+
+const QUESTIONS = [
+  // Reading Comprehension
+  {s:"rc", passage:true, q:"The passage is mainly about …",
+   c:["how dates are cooked in Saudi homes","the importance of the date palm and the challenges facing it","the history of desert travel","the life cycle of insects"], a:1,
+   why:"الفكرة الرئيسة تجمع الفقرات الثلاث: أهمية النخلة قديمًا وتحديات اليوم (الماء والحشرة)."},
+  {s:"rc", passage:true, q:"According to the passage, dates were an ideal food for travelers because they …",
+   c:["were very cheap","could be stored for a long time without spoiling","grew in every city","were easy to cook"], a:1,
+   why:"النص يقول: can be dried and stored for months without spoiling."},
+  {s:"rc", passage:true, q:"The word \"scarce\" in paragraph 2 is closest in meaning to …",
+   c:["limited","clean","cold","expensive"], a:0,
+   why:"الماء scarce أي قليل ومحدود، ولذلك يحتاج المزارعون إلى توفيره."},
+  {s:"rc", passage:true, q:"In paragraph 2, the word \"it\" in \"waste a large amount of it\" refers to …",
+   c:["the fruit","the tree","water","the system"], a:2,
+   why:"الضمير it يعود على أقرب اسم مناسب قبله: Water."},
+  {s:"rc", passage:true, q:"It can be inferred from the passage that the red palm weevil is dangerous because …",
+   c:["it attacks farmers","it only eats the leaves","it drinks large amounts of water","the damage is often discovered too late"], a:3,
+   why:"يدمّر الشجرة من الداخل before any damage is visible، لذلك الاكتشاف المبكر هو الحل."},
+  // Sentence Completion
+  {s:"sc", q:"Sara studied every night for a month; ______, she got the highest score in her class.",
+   c:["however","as a result","although","instead"], a:1,
+   why:"الجملة الثانية نتيجة للأولى، فنستخدم أداة النتيجة as a result."},
+  {s:"sc", q:"______ the heavy rain, the football match continued as planned.",
+   c:["Because of","Due to","Despite","Since"], a:2,
+   why:"المطر الغزير والمباراة مستمرة: تناقض، فنستخدم Despite."},
+  {s:"sc", q:"The new bridge is so ______ that thousands of trucks cross it every day without any problems.",
+   c:["fragile","narrow","temporary","sturdy"], a:3,
+   why:"آلاف الشاحنات تعبره بلا مشكلات، إذن هو قوي ومتين sturdy."},
+  {s:"sc", q:"The teacher's explanation was so ______ that even the youngest students understood it easily.",
+   c:["complicated","vague","clear","lengthy"], a:2,
+   why:"فهمه حتى الصغار بسهولة، إذن الشرح واضح clear."},
+  {s:"sc", q:"Although the manager is usually ______, she became quite talkative at the company celebration.",
+   c:["reserved","cheerful","generous","famous"], a:0,
+   why:"Although تدل على تضاد مع talkative، فالمعنى المعاكس هو قليل الكلام reserved."},
+  // Verbal Analogy
+  {s:"va", q:"PEN : WRITE :: KNIFE : ______",
+   c:["sharp","cut","kitchen","metal"], a:1,
+   why:"العلاقة: أداة ووظيفتها. القلم للكتابة، والسكين للقطع."},
+  {s:"va", q:"TEACHER : SCHOOL :: DOCTOR : ______",
+   c:["medicine","patient","hospital","nurse"], a:2,
+   why:"العلاقة: شخص ومكان عمله."},
+  {s:"va", q:"HUNGRY : EAT :: TIRED : ______",
+   c:["rest","run","work","wake"], a:0,
+   why:"العلاقة: حالة وما نفعله لعلاجها. الجائع يأكل، والمتعب يرتاح."},
+  {s:"va", q:"DROP : OCEAN :: STAR : ______",
+   c:["night","moon","light","galaxy"], a:3,
+   why:"العلاقة: جزء من كل. القطرة جزء من المحيط، والنجم جزء من المجرة."},
+  {s:"va", q:"TIMID : COURAGE :: IGNORANT : ______",
+   c:["knowledge","fear","silence","wealth"], a:0,
+   why:"العلاقة: صفة وما ينقصها. الخجول ينقصه الشجاعة، والجاهل تنقصه المعرفة."},
+  // Contextual Error
+  {s:"ce", q:"The desert is very [A:hot] in summer, so people [B:prefer] to stay [C:outside] during the [D:afternoon].",
+   c:["hot","prefer","outside","afternoon"], a:2,
+   why:"الحر الشديد يجعل الناس يبقون في الداخل، فالكلمة الخطأ outside وصوابها inside."},
+  {s:"ce", q:"Because the road was [A:icy], the driver [B:increased] his speed to [C:avoid] an [D:accident].",
+   c:["icy","increased","avoid","accident"], a:1,
+   why:"لتجنّب الحادث على طريق متجمد يجب أن يخفّف السرعة، فالخطأ increased وصوابها reduced."},
+  {s:"ce", q:"Ahmed was [A:exhausted] after the long [B:journey], so he [C:immediately] went to bed and [D:worked] for ten hours.",
+   c:["exhausted","journey","immediately","worked"], a:3,
+   why:"ذهب إلى السرير وهو منهك، إذن نام لعشر ساعات: الخطأ worked وصوابها slept."},
+  {s:"ce", q:"The museum is very [A:popular] with tourists, [B:so] it is usually [C:empty] during the [D:holidays].",
+   c:["popular","so","empty","holidays"], a:2,
+   why:"المتحف مشهور عند السياح، إذن يكون مزدحمًا لا فارغًا: الخطأ empty وصوابها crowded."},
+  {s:"ce", q:"The scientist's [A:careful] experiments [B:proved] that the old theory was [C:correct], so it was finally [D:rejected].",
+   c:["careful","proved","correct","rejected"], a:2,
+   why:"النظرية رُفضت في النهاية، إذن التجارب أثبتت أنها خاطئة: الخطأ correct وصوابها wrong."},
+  // Vocabulary in Context
+  {s:"vc", q:"The instructions were <b>brief</b>, so we read them in less than a minute.",
+   c:["long","short","difficult","old"], a:1,
+   why:"قرأناها في أقل من دقيقة، إذن هي قصيرة."},
+  {s:"vc", q:"After the storm, the villagers began to <b>restore</b> the damaged houses.",
+   c:["sell","leave","repair","paint"], a:2,
+   why:"البيوت متضررة بعد العاصفة، فالأهالي بدؤوا إصلاحها."},
+  {s:"vc", q:"Fatimah is very <b>diligent</b>; she never leaves her work unfinished.",
+   c:["hardworking","lazy","careless","shy"], a:0,
+   why:"لا تترك عملها ناقصًا أبدًا، إذن هي مجتهدة."},
+  {s:"vc", q:"The company had to <b>postpone</b> the meeting because the manager was ill.",
+   c:["end","delay","start","record"], a:1,
+   why:"المدير مريض، فيُؤجَّل الاجتماع إلى وقت لاحق."},
+  {s:"vc", q:"His argument was so <b>plausible</b> that everyone in the room accepted it.",
+   c:["strange","rude","boring","believable"], a:3,
+   why:"قَبِله الجميع، إذن هو مقنع ومعقول."}
+];
+
+/* Levels by total score (out of 25) */
+const LEVELS = [
+  {min:0,  cls:"l1", en:"Beginner",     ar:"مبتدئ",
+   descEn:"You are at the start of the road. Build your base step by step: meaning first, then signal words and vocabulary.",
+   descAr:"أنت في بداية الطريق. ابنِ أساسك خطوة بخطوة: فهم المعنى أولًا، ثم كلمات الربط ومعاني الكلمات."},
+  {min:13, cls:"l2", en:"Intermediate", ar:"متوسط",
+   descEn:"Good base! Focus on your weaker sections and practice timed questions to raise your score.",
+   descAr:"أساس جيد! ركّز على الأقسام الأضعف عندك وتدرّب على الحل بوقت محدد لترفع درجتك."},
+  {min:20, cls:"l3", en:"Advanced",     ar:"متقدم",
+   descEn:"Excellent level! Keep sharp with speed tricks and harder practice so you aim for the top score.",
+   descAr:"مستوى ممتاز! حافظ عليه بحيل الحل السريع وتمارين أصعب لتصل إلى الدرجة العليا."}
+];
+
+/* ========================= UI TEXT ========================= */
+const T = {
+  ar:{
+    title:"اختبار تحديد المستوى", subtitle:"القسم اللفظي في اختبار القدرات العامة باللغة الإنجليزية (GAT)",
+    pillQ:"25 سؤالًا", pillT:"30 دقيقة", pillF:"مجاني ونتيجة فورية",
+    sectionsTitle:"أقسام الاختبار", rulesTitle:"قبل أن تبدأ",
+    rules:["5 أقسام، في كل قسم 5 أسئلة متدرجة من السهل إلى الصعب.","لكل سؤال إجابة صحيحة واحدة، ولا توجد درجات سالبة، فأجب عن كل الأسئلة.","تستطيع التنقل بين الأسئلة وتغيير إجابتك قبل التسليم.","عند انتهاء الوقت يُسلَّم الاختبار تلقائيًا.","في النهاية تعرف مستواك ودرجتك في كل قسم، ومراجعة لكل سؤال مع الشرح."],
+    startBtn:"ابدأ الاختبار", prev:"السابق", next:"التالي", finish:"إنهاء الاختبار",
+    qOf:(i,n)=>`السؤال ${i} من ${n}`,
+    confirmFinish:(n)=>`لم تُجب عن ${n} سؤال. هل تريد إنهاء الاختبار؟`,
+    resultTitle:"نتيجتك", bySection:"درجتك في كل قسم", recoTitle:"خطتك المقترحة",
+    ytBtn:"شاهد دروس GAT in 5 على قناة GAT Mentor",
+    reviewBtn:"مراجعة الإجابات", shareBtn:"نسخ النتيجة", retryBtn:"إعادة الاختبار",
+    reviewTitle:"مراجعة الإجابات", yourAns:"إجابتك", correct:"صحيحة", wrong:"خطأ", noAns:"لم تُجب",
+    timeUsed:(m,s)=>`الوقت المستخدم: ${m} دقيقة و ${s} ثانية`,
+    copied:"تم نسخ النتيجة ✓", timeUp:"انتهى الوقت! تم تسليم الاختبار.",
+    lastResult:(s,l)=>`آخر نتيجة لك: ${s}/25 (${l})`,
+    weakIntro:"ابدأ بالأقسام التي حصلت فيها على أقل من 4 من 5:", allStrong:"أداؤك قوي في كل الأقسام، فركّز على السرعة والدقة.",
+    planGeneral:["شاهد درسًا واحدًا من سلسلة GAT in 5 كل يوم (5 دقائق فقط).","حل أسئلة التدريب في نهاية كل درس قبل أن ترى الإجابة.","أعد هذا الاختبار بعد أسبوعين لتقيس تقدّمك."],
+    qual:"إعداد مدرب لغة إنجليزية حاصل على شهادة TESOL من جامعة ولاية أريزونا، والرخصة المهنية من هيئة تقويم التعليم والتدريب.",
+    footer:"© GAT Mentor · سلسلة GAT in 5 · هذا اختبار تدريبي لتحديد المستوى وليس اختبار قياس الرسمي.",
+    share:(s,l,u)=>`حصلت على ${s}/25 (${l}) في اختبار تحديد المستوى للقسم اللفظي GAT من GAT Mentor. جرّبه: ${u}`
+  },
+  en:{
+    title:"GAT Placement Test", subtitle:"English Verbal Section of the General Aptitude Test (GAT)",
+    pillQ:"25 questions", pillT:"30 minutes", pillF:"Free, instant result",
+    sectionsTitle:"Test sections", rulesTitle:"Before you start",
+    rules:["5 sections, 5 questions each, from easy to hard.","Each question has one correct answer. There is no negative marking, so answer every question.","You can move between questions and change your answers before you finish.","When the time is up, the test is submitted automatically.","At the end you get your level, your score in each section, and a review of every question with explanations."],
+    startBtn:"Start the test", prev:"Previous", next:"Next", finish:"Finish test",
+    qOf:(i,n)=>`Question ${i} of ${n}`,
+    confirmFinish:(n)=>`You have ${n} unanswered question(s). Finish the test?`,
+    resultTitle:"Your result", bySection:"Your score by section", recoTitle:"Your suggested plan",
+    ytBtn:"Watch GAT in 5 lessons on GAT Mentor",
+    reviewBtn:"Review answers", shareBtn:"Copy result", retryBtn:"Retake test",
+    reviewTitle:"Answer review", yourAns:"Your answer", correct:"Correct", wrong:"Wrong", noAns:"No answer",
+    timeUsed:(m,s)=>`Time used: ${m} min ${s} sec`,
+    copied:"Result copied ✓", timeUp:"Time is up! Your test was submitted.",
+    lastResult:(s,l)=>`Your last result: ${s}/25 (${l})`,
+    weakIntro:"Start with the sections where you scored below 4 out of 5:", allStrong:"You are strong in every section. Focus on speed and accuracy.",
+    planGeneral:["Watch one GAT in 5 lesson every day (only 5 minutes).","Solve the practice questions at the end of each lesson before you see the answer.","Take this test again in two weeks to measure your progress."],
+    qual:"Prepared by an English trainer, TESOL Certified from Arizona State University, holding the Professional Teaching License from the Education and Training Evaluation Commission (ETEC).",
+    footer:"© GAT Mentor · GAT in 5 series · This is a practice placement test, not the official Qiyas exam.",
+    share:(s,l,u)=>`I scored ${s}/25 (${l}) on the GAT Mentor verbal placement test. Try it: ${u}`
+  }
+};
+
+/* ========================= STATE ========================= */
+let lang = "ar";
+const state = {cur:0, answers:Array(QUESTIONS.length).fill(null), secondsLeft:TEST_MINUTES*60, timerId:null, startedAt:0, finishedAt:0};
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function t(k){return T[lang][k]}
+function secOf(id){return SECTIONS.find(s=>s.id===id)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmtQ(q){ // error marks + bold already safe (authored content)
+  return q.replace(/\[([A-D]):([^\]]+)\]/g,'<u>$2</u><sub>$1</sub>');
+}
+
+/* ========================= LANGUAGE ========================= */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  document.body.classList.toggle("en", lang==="en");
+  $("langBtn").textContent = lang==="ar"?"English":"العربية";
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v;});
+  $("rules").innerHTML = t("rules").map(r=>`<li>${esc(r)}</li>`).join("");
+  $("secTiles").innerHTML = SECTIONS.map(s=>`<div class="sec-tile"><div class="ic">${s.icon}</div><b>${lang==="ar"?s.ar:s.en}</b><small>${lang==="ar"?s.en:"5 questions"}</small></div>`).join("");
+  const last = store.get("gatPlacementLast");
+  if(last){ $("lastBox").classList.remove("hidden"); $("lastBox").textContent = t("lastResult")(last.score, levelFor(last.score)[lang]); }
+  if(!$("test").classList.contains("hidden")) renderQ();
+  if(!$("result").classList.contains("hidden")) renderResult();
+}
+$("langBtn").onclick=()=>{lang = lang==="ar"?"en":"ar"; store.set("gatPlacementLang",lang); applyLang();};
+
+/* ========================= TEST FLOW ========================= */
+function show(id){["start","test","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); window.scrollTo({top:0,behavior:"smooth"});}
+
+function startTest(){
+  state.cur=0; state.answers=Array(QUESTIONS.length).fill(null);
+  state.secondsLeft=TEST_MINUTES*60; state.startedAt=Date.now();
+  $("reviewCard").classList.add("hidden");
+  show("test"); renderQ(); tick();
+  clearInterval(state.timerId); state.timerId=setInterval(tick,1000);
+}
+$("startBtn").onclick=startTest;
+$("retryBtn").onclick=startTest;
+
+function tick(){
+  const left = TEST_MINUTES*60 - Math.floor((Date.now()-state.startedAt)/1000);
+  state.secondsLeft = Math.max(0,left);
+  const m=String(Math.floor(state.secondsLeft/60)).padStart(2,"0"), s=String(state.secondsLeft%60).padStart(2,"0");
+  $("timer").textContent=`${m}:${s}`;
+  $("timer").classList.toggle("low", state.secondsLeft<=120);
+  if(state.secondsLeft<=0){ toast(t("timeUp")); finish(); }
+}
+
+function renderQ(){
+  const i=state.cur, Q=QUESTIONS[i], S=secOf(Q.s), n=QUESTIONS.length;
+  $("counter").textContent = t("qOf")(i+1,n);
+  $("progFill").style.width = `${(state.answers.filter(a=>a!==null).length/n)*100}%`;
+  $("secLabel").textContent = `${S.icon} ${lang==="ar"?S.ar+" · "+S.en:S.en}`;
+  $("instr").innerHTML = `${esc(lang==="ar"?S.instrAr:S.instrEn)}${lang==="ar"?` <span class="en-text" style="display:block;font-size:.9rem">${esc(S.instrEn)}</span>`:""}`;
+  $("passageBox").innerHTML = Q.passage ? `<div class="passage" tabindex="0" aria-label="Reading passage"><h3>${esc(PASSAGE.title)}</h3>${PASSAGE.paras.map((p,k)=>`<p><b>(${k+1})</b> ${esc(p)}</p>`).join("")}</div>` : "";
+  $("qText").innerHTML = `<span style="color:var(--muted)">${i+1}.</span> ${fmtQ(Q.q)}`;
+  $("choices").innerHTML = Q.c.map((c,k)=>`<button type="button" class="choice" role="radio" aria-checked="${state.answers[i]===k}" data-k="${k}"><span class="key">${"ABCD"[k]}</span><span class="choice-text">${esc(c)}</span></button>`).join("");
+  $("choices").querySelectorAll(".choice").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+  $("prevBtn").disabled = i===0;
+  $("nextBtn").textContent = i===n-1 ? t("finish") : t("next");
+  $("dots").innerHTML = QUESTIONS.map((_,k)=>`<button type="button" class="dot ${state.answers[k]!==null?"done":""} ${k===i?"cur":""}" data-k="${k}" aria-label="${k+1}">${k+1}</button>`).join("");
+  $("dots").querySelectorAll(".dot").forEach(d=>d.onclick=()=>{state.cur=+d.dataset.k; renderQ();});
+}
+function choose(k){
+  state.answers[state.cur]=k; renderQ();
+  if(state.cur<QUESTIONS.length-1) setTimeout(()=>{state.cur++; renderQ(); $("qCard").scrollIntoView({block:"start",behavior:"smooth"});},280);
+}
+$("prevBtn").onclick=()=>{if(state.cur>0){state.cur--; renderQ();}};
+$("nextBtn").onclick=()=>{
+  if(state.cur<QUESTIONS.length-1){state.cur++; renderQ(); return;}
+  const missing=state.answers.filter(a=>a===null).length;
+  if(missing && !confirm(t("confirmFinish")(missing))){ state.cur=state.answers.findIndex(a=>a===null); renderQ(); return; }
+  finish();
+};
+document.addEventListener("keydown",e=>{
+  if($("test").classList.contains("hidden")) return;
+  const k=e.key.toUpperCase();
+  if(["A","B","C","D"].includes(k)) choose("ABCD".indexOf(k));
+  else if(["1","2","3","4"].includes(k)) choose(+k-1);
+});
+
+/* ========================= RESULT ========================= */
+function levelFor(score){let L=LEVELS[0]; LEVELS.forEach(l=>{if(score>=l.min) L=l}); return L;}
+function compute(){
+  const per={}; SECTIONS.forEach(s=>per[s.id]={ok:0,n:0});
+  let score=0;
+  QUESTIONS.forEach((Q,i)=>{per[Q.s].n++; if(state.answers[i]===Q.a){score++; per[Q.s].ok++;}});
+  return {score,per};
+}
+function finish(){
+  clearInterval(state.timerId); state.finishedAt=Date.now();
+  const {score}=compute();
+  store.set("gatPlacementLast",{score,date:new Date().toISOString()});
+  show("result"); renderResult();
+  if(score>=13) confetti();
+}
+function renderResult(){
+  const {score,per}=compute(), L=levelFor(score), n=QUESTIONS.length;
+  $("scoreNum").textContent=score; $("scoreOf").textContent=`/ ${n}`;
+  requestAnimationFrame(()=>{$("ring").style.strokeDashoffset = 452.4*(1-score/n);});
+  $("ring").setAttribute("stroke", L.cls==="l1"?"#e07b2b":L.cls==="l2"?"#2f6fd6":"#4cb82e");
+  $("levelBadge").className=`level ${L.cls}`;
+  $("levelBadge").textContent = lang==="ar" ? `${L.ar} · ${L.en}` : L.en;
+  $("levelDesc").textContent = lang==="ar"?L.descAr:L.descEn;
+  const used=Math.round(((state.finishedAt||Date.now())-state.startedAt)/1000);
+  $("timeUsed").textContent = t("timeUsed")(Math.floor(used/60), used%60);
+  $("secBars").innerHTML = SECTIONS.map(s=>{
+    const p=per[s.id], pct=p.ok/p.n*100, col=pct>=80?"var(--green)":pct>=60?"#2f6fd6":"#e07b2b";
+    return `<div class="sec-row"><b>${s.icon} ${lang==="ar"?s.ar:s.en}</b><div class="track"><div class="fill" style="width:${pct}%;background:${col}"></div></div><span class="val">${p.ok}/${p.n}</span></div>`;
+  }).join("");
+  const weak = SECTIONS.filter(s=>per[s.id].ok<4);
+  $("recoBody").innerHTML = (weak.length
+      ? `<p style="margin:0">${esc(t("weakIntro"))}</p><ul>${weak.map(s=>`<li><b>${lang==="ar"?s.ar:s.en}</b> (${per[s.id].ok}/5)</li>`).join("")}</ul>`
+      : `<p style="margin:0">${esc(t("allStrong"))}</p>`)
+    + `<ul>${t("planGeneral").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  $("ytLink").href = CHANNEL_URL;
+  if(!$("reviewCard").classList.contains("hidden")) renderReview();
+}
+function renderReview(){
+  $("reviewList").innerHTML = QUESTIONS.map((Q,i)=>{
+    const a=state.answers[i], ok=a===Q.a, S=secOf(Q.s);
+    return `<div class="review-item ${ok?"ok":"bad"}">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><small style="color:var(--muted)">${S.icon} ${lang==="ar"?S.ar:S.en}</small><span class="tag ${ok?"ok":"bad"}">${ok?t("correct"):(a===null?t("noAns"):t("wrong"))}</span></div>
+      <div class="q-text">${i+1}. ${fmtQ(Q.q)}</div>
+      <div class="ans">${(!ok&&a!==null)?`<span class="wrong">${"ABCD"[a]}) ${esc(Q.c[a])}</span> &nbsp; `:""}<span class="right">✓ ${"ABCD"[Q.a]}) ${esc(Q.c[Q.a])}</span></div>
+      <div class="why">💡 ${esc(Q.why)}</div></div>`;
+  }).join("");
+}
+$("reviewBtn").onclick=()=>{ $("reviewCard").classList.remove("hidden"); renderReview(); $("reviewCard").scrollIntoView({behavior:"smooth"}); };
+$("shareBtn").onclick=async()=>{
+  const {score}=compute(), L=levelFor(score), txt=t("share")(score, lang==="ar"?L.ar:L.en, location.href.split("#")[0]);
+  try{ if(navigator.share){ await navigator.share({text:txt}); return; } await navigator.clipboard.writeText(txt); toast(t("copied")); }
+  catch(e){ try{await navigator.clipboard.writeText(txt); toast(t("copied"));}catch(_){} }
+};
+
+/* ========================= EXTRAS ========================= */
+function toast(msg){const el=$("toast"); el.textContent=msg; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2200);}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c=$("confetti"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  const cols=["#4cb82e","#1b2f6e","#ffd23f","#2f6fd6","#ff6b6b"];
+  const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*5,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,a:Math.random()*6,col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0; (function loop(){x.clearRect(0,0,c.width,c.height); P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.col;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();}); if(++f<220) requestAnimationFrame(loop); else x.clearRect(0,0,c.width,c.height);})();
+}
+
+/* init */
+const savedLang = store.get("gatPlacementLang"); if(savedLang==="en"||savedLang==="ar") lang=savedLang;
+applyLang();
+</script>
+</body>
+</html>
